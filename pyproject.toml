@@ -1,0 +1,28 @@
+[project]
+name = "llm-course"
+version = "0.1.0"
+description = "ai engineering course directory"
+readme = "README.md"
+authors = [
+    { name = "umarov-i", email = "i.umarov@newuu.uz" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "dotenv>=0.9.9",
+    "jupyter>=1.1.1",
+    "nbformat>=5.11.1",
+    "notebook>=7.6.5",
+    "numpy>=2.5.5",
+    "openai>=3.59.0",
+    "pandas>=3.1.1",
+    "requests>=2.34.2",
+    "streamlit>=1.67.0",
+    "trafilatura>=2.4.0",
+]
+
+[project.scripts]
+llm-course = "llm_course:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
