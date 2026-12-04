@@ -1,4 +1,3 @@
-# Python-generated files
 __pycache__/
 *.py[oc]
 build/
@@ -6,8 +5,8 @@ dist/
 wheels/
 *.egg-info
 .ipynb_checkpoints/
+*.db
 
-# Virtual environments
 .venv/
 
 .env
