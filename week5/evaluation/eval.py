@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 from litellm import completion
 from dotenv import load_dotenv
 
-from evaluation.test import TestQuestion, load_tests
+from test import TestQuestion, load_tests
 from implementation.chat import chat_gpt, fetch_context
 
 
