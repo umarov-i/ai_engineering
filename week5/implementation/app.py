@@ -1,7 +1,7 @@
 import gradio as gr
 from dotenv import load_dotenv
 
-from implementation.chat import chat_gpt
+from chat import chat_gpt
 
 load_dotenv(override=True)
 
@@ -54,7 +54,7 @@ def main():
             put_message_in_chatbot, inputs=[message, chatbot], outputs=[message, chatbot]
         ).then(chat, inputs=chatbot, outputs=[chatbot, context_markdown])
 
-    ui.launch(inbrowser=True)
+    ui.launch()
 
 
 if __name__ == "__main__":
