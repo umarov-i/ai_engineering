@@ -4,14 +4,16 @@ from pathlib import Path
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter, MarkdownTextSplitter
+from langchain_openai import OpenAIEmbeddings
 from langchain_community.document_loaders import DirectoryLoader, TextLoader
 from langchain_core.documents import Document
 
-embedding = HuggingFaceEmbeddings(model_name='all-MiniLM-L6-v2')
+#embedding = HuggingFaceEmbeddings(model_name='all-MiniLM-L6-v2')
 db_name = str(Path(__file__).parent.parent / 'vector_db')
 knowledge_base = str(Path(__file__).parent.parent / 'knowledge-base')
 load_dotenv(override=True)
+embedding = OpenAIEmbeddings(model='text-embedding-3-large')
 
 def fetch_docs():
     directories = glob.glob(str(Path(knowledge_base) / '*'))
@@ -27,7 +29,8 @@ def fetch_docs():
     return docs
 
 def chunkizer(docs):
-    splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=200)
+    #splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=200)
+    splitter = MarkdownTextSplitter()
     chunks = splitter.split_documents(docs)
     return chunks
 
