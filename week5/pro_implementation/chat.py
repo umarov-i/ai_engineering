@@ -146,7 +146,7 @@ def fetch_context(original_question, history=None):
 
 
 @retry(wait=wait)
-def answer_question(question: str, history: list[dict] = []) -> tuple[str, list]:
+def chat_gpt(question: str, history: list[dict] = []) -> tuple[str, list]:
     """
     Answer a question using RAG and return the answer and the retrieved context
     """
